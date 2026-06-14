@@ -1,0 +1,25 @@
+<header class="flex justify-between items-center bg-surface">
+  <div class="bg-[#9277FF] h-18 w-17 rounded-tr-2xl rounded-br-2xl">
+    <div class="mx-4.5 my-4.5">
+      <app-icon [name]="'logo'" />
+    </div>
+  </div>
+
+  <div class="flex items-center">
+    <button (click)="toggleTheme()" class="cursor-pointer">
+      @if (themeService.theme() === 'dark') {
+        <app-icon class="absolute right-19 top-7" [name]="'sun'" />
+      } @else {
+        <app-icon [name]="'moon'" />
+      }
+    </button>
+
+    <span class="w-0.5 h-18 bg-[#494E6E]"></span>
+
+    <div class="px-6 py-5">
+      <img class="h-8 w-8 rounded-3xl" [src]="imageUrl" alt="" />
+    </div>
+
+    <!-- <span className=" w-0.5 h-17 bg-[#494E6E]" /> -->
+  </div>
+</header>

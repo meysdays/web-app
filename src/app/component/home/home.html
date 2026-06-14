@@ -1,0 +1,66 @@
+<div class="flex flex-1 min-h-0 flex-col transition-colors">
+  <div class="flex flex-row justify-between items-center w-11/12 mx-auto my-6">
+    <div class="flex flex-col">
+      <p class="font-bold text-xl">Invoices</p>
+      <p class="text-[#888EB0]">No invoices</p>
+    </div>
+
+    <div class="flex flex-row items-center gap-2">
+      <div class="font-semibold">Filter</div>
+
+      <button
+        (click)="toggleModal()"
+        class="bg-primary pl-2 pr-4 py-1.5 rounded-3xl cursor-pointer"
+      >
+        <div class="flex flex-row items-center gap-2">
+          <div class="p-1 bg-white rounded-full">
+            <app-icon class="relative left-2.5 top-2" [name]="'plus'" />
+          </div>
+
+          <p class="font-bold text-white">New</p>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex-1 flex justify-center items-center">
+    <div class="flex flex-col items-center justify-center w-9/20">
+      <div class="h-54 w-64">
+        <img class="h-full w-full" [src]="imageUrl" alt="" />
+      </div>
+
+      <div class="flex flex-col mt-12">
+        <h2 class="font-bold text-2xl mb-4 text-center">There is nothing here</h2>
+
+        <p class="font-medium text-sm text-center">
+          Create an invoice by clicking the New button and get started
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- @if (modal) { -->
+    <div
+      [ngClass]="{
+        'opacity-100 visible': modal,
+        'opacity-0 invisible': !modal,
+      }"
+      class="fixed top-18 lg:top-0 lg:left-17 inset-x-0 bottom-0 z-50 transition-opacity duration-300"
+    >
+      <div class="flex w-full h-full">
+        <div
+          [ngClass]="{
+            'translate-x-0': modal,
+              '-translate-x-full': !modal,
+          }"
+          class="w-full md:w-[75%] bg-background h-full rounded-br-2xl overflow-hidden transform transition-transform duration-300 flex flex-col justify-between"
+        >
+          <p class="text-amber-300">here gee</p>
+          <button (click)="toggleModal()" class="">back</button>
+        </div>
+
+        <div class="hidden md:block flex-1 bg-black/60 ">
+      </div>
+    </div>
+  <!-- } -->
+</div>

@@ -1,3 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+:root {
+  --background: #f8f8fb;
+  --surface: #373B53;
+  --text-primary: #0c0e16;
+}
+
+html[data-theme='dark'] {
+  --background: #141625;
+  --surface: #1E2139;
+  --text-primary: #ffffff;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text-primary: var(--text-primary);
+  --color-primary: #7C5DFA;
+  --font-sans: 'League Spartan', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+}
